@@ -1,20 +1,21 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
-import { environment } from '../../environments/environment'; // ✅ Importa environment
+import { Observable, from } from 'rxjs';
+import { SupabaseService } from './supabase.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class MensajeService {
-  private apiUrl = `${environment.apiUrl}/Mensajes`;
 
-  constructor(private http: HttpClient) {
-    console.log('Modo producción:', environment.production);
-    console.log('API URL:', this.apiUrl);
+  constructor(private supabaseService: SupabaseService) {
+    console.log('MensajeService ahora está conectado a Supabase');
   }
 
   enviarMensaje(texto: string): Observable<any> {
-    return this.http.post(this.apiUrl, { contenido: texto });
+    // Usamos el cliente de supabase inyectado para insertar a la tabla 'mensajes'
+    // from() convierte la Promesa de Supabase en el Observable que espera el componente original
+    return from(
+      this.supabaseService.insertarMensaje({ contenido: texto })
+    );
   }
 }

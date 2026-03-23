@@ -1,4 +1,5 @@
 export const environment = {
   production: false,
-  apiUrl: 'http://localhost:5162/api'  // Tu backend local
+  supabaseUrl: 'https://lrdnfsrpqiwiitkmuskn.supabase.co',
+  supabaseKey: 'sb_publishable_Sa4WxYodkFg-DGu2hhXVKA_zOspjcE4'
 };

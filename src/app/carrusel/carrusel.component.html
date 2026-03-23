@@ -1,0 +1,50 @@
+<div class="carrusel-container">
+
+    <!-- Tarjeta central de subida (Formato Anterior) -->
+    <div class="upload-card glass-panel">
+        <div class="icon-cloud">☁️</div>
+        <h2>Carrusel de Imágenes</h2>
+        <p>Añade imágenes en tiempo real a tu galería fotográfica.</p>
+
+        <label class="premium-btn" [class.disabled]="cargando">
+            <span *ngIf="!cargando">📸 Subir nueva foto</span>
+            <span *ngIf="cargando" class="loader-spinner"></span>
+            <span *ngIf="cargando">&nbsp;Enviando...</span>
+            <input type="file" class="hidden-input" accept="image/*" (change)="subirImagen($event)"
+                [disabled]="cargando">
+        </label>
+    </div>
+
+    <!-- Carrusel Formato Galería Premium (Imágenes y Miniaturas) -->
+    <div class="visor-carrusel-premium glass-panel">
+
+        <!-- Mensaje cuando está vacío -->
+        <div *ngIf="imagenes.length === 0" class="empty-state">
+            <span class="empty-icon">🖼️</span>
+            <h3>El carrusel está vacío</h3>
+            <p>Sube tu primera foto usando el botón de arriba.</p>
+        </div>
+
+        <ng-container *ngIf="imagenes.length > 0">
+
+            <!-- Visor Principal Grande -->
+            <div class="main-stage">
+                <img [src]="imagenes[indiceActual]" alt="Visualización Principal" class="main-image zoom-fade">
+
+                <!-- Flechas Laterales -->
+                <button class="nav-btn prev-btn" (click)="anteriorImagen()">❮</button>
+                <button class="nav-btn next-btn" (click)="siguienteImagen()">❯</button>
+            </div>
+
+            <!-- Tira de Miniaturas (Thumbnails Inferiores) -->
+            <div class="thumbnail-strip">
+                <div *ngFor="let img of imagenes; let i = index" class="thumb-item"
+                    [class.active-thumb]="i === indiceActual" (click)="indiceActual = i">
+                    <img [src]="img" alt="Miniatura">
+                </div>
+            </div>
+
+        </ng-container>
+    </div>
+
+</div>

@@ -147,3 +147,4 @@ C:\Users\melan\proyecto-angular\MiBackendApi\obj\Debug\net9.0\refint\MiBackendAp
 C:\Users\melan\proyecto-angular\MiBackendApi\obj\Debug\net9.0\MiBackendApi.pdb
 C:\Users\melan\proyecto-angular\MiBackendApi\obj\Debug\net9.0\MiBackendApi.genruntimeconfig.cache
 C:\Users\melan\proyecto-angular\MiBackendApi\obj\Debug\net9.0\ref\MiBackendApi.dll
+C:\Users\melan\proyecto-angular\MiBackendApi\obj\Debug\net9.0\MiBackendApi.sourcelink.json

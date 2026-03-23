@@ -13,18 +13,18 @@ import { MensajeService } from '../services/mensaje.service';
 export class MensajesBdComponent {
   nuevoContenido: string = '';
 
-  constructor(private mensajeService: MensajeService) {}
+  constructor(private mensajeService: MensajeService) { }
 
   guardarEnBD(): void {
     if (this.nuevoContenido.trim()) {
       // Nombre exacto del método en el servicio
       this.mensajeService.enviarMensaje(this.nuevoContenido).subscribe({
         next: (res: any) => {
-          alert('✅ ¡Dato guardado en SQL Server!');
+          alert('✅ ¡Dato guardado en Supabase!');
           this.nuevoContenido = ''; // Esto limpia el cuadro de texto
         },
         error: (err: any) => {
-          alert('❌ Error: El backend no responde o hay problemas de CORS.');
+          alert('❌ Error al guardar en Supabase: Revisa tu configuración o la tabla.');
           console.error(err);
         }
       });

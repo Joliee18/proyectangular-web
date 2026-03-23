@@ -1,7 +1,7 @@
 .dashboard-container {
   min-height: 100vh;
-  background: #0f172a; /* Midnight profundo */
-  color: #f1f5f9;
+  background: var(--pearl);
+  color: #1e293b;
   font-family: 'Segoe UI', system-ui, sans-serif;
 }
 
@@ -18,7 +18,12 @@
   z-index: 100;
 }
 
-.nav-logo { font-size: 1.4rem; font-weight: 800; color: #d4af37; text-decoration: none; }
+.nav-logo {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #d4af37;
+  text-decoration: none;
+}
 
 /* Wrapper principal con Sidebar */
 .dashboard-wrapper {
@@ -29,8 +34,8 @@
 
 /* Sidebar Estilo Premium */
 .sidebar {
-  background: #1e293b;
-  border-right: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.5);
+  border-right: 1px solid rgba(0, 0, 0, 0.05);
   padding: 2rem 1.5rem;
   display: flex;
   flex-direction: column;
@@ -56,30 +61,52 @@
   border: 2px solid #d4af37;
 }
 
-.user-info h3 { font-size: 1.1rem; margin-bottom: 0.2rem; }
-.user-role { color: #d4af37; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; }
-.user-email { color: #94a3b8; font-size: 0.75rem; }
+.user-info h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.2rem;
+  color: #1e293b;
+}
+
+.user-role {
+  color: #d4af37;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.user-email {
+  color: #475569;
+  font-size: 0.75rem;
+}
 
 /* Menú Lateral */
-.side-menu { display: flex; flex-direction: column; gap: 0.5rem; }
+.side-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
 
 .menu-item {
   display: flex;
   align-items: center;
   padding: 0.8rem 1rem;
-  color: #94a3b8;
+  color: #475569;
   text-decoration: none;
   border-radius: 10px;
   transition: 0.3s;
 }
 
-.menu-item:hover, .menu-item.active {
+.menu-item:hover,
+.menu-item.active {
   background: rgba(212, 175, 55, 0.1);
   color: #d4af37;
 }
 
 /* Grid de Tarjetas (Cards) */
-.main-content { padding: 2.5rem; background: #0f172a; }
+.main-content {
+  padding: 2.5rem;
+  background: transparent;
+}
 
 .cards-grid {
   display: grid;
@@ -89,14 +116,17 @@
 }
 
 .card {
-  background: #1e293b;
+  background: #ffffff;
   border-radius: 16px;
   padding: 1.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.05);
   transition: 0.3s;
 }
 
-.card:hover { transform: translateY(-5px); border-color: #d4af37; }
+.card:hover {
+  transform: translateY(-5px);
+  border-color: #d4af37;
+}
 
 .card-number {
   font-size: 2.5rem;
@@ -107,7 +137,7 @@
 
 /* Sección de Actividad */
 .activity-section {
-  background: #1e293b;
+  background: #ffffff;
   border-radius: 20px;
   padding: 2rem;
   margin-bottom: 2rem;
@@ -120,8 +150,15 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-.activity-text { font-size: 0.95rem; margin-bottom: 0.2rem; }
-.activity-time { color: #64748b; font-size: 0.8rem; }
+.activity-text {
+  font-size: 0.95rem;
+  margin-bottom: 0.2rem;
+}
+
+.activity-time {
+  color: #64748b;
+  font-size: 0.8rem;
+}
 
 /* Botones de Acción Rápida */
 .actions-grid {

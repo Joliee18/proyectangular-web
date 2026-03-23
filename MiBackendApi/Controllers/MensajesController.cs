@@ -20,15 +20,31 @@ public class MensajesController : ControllerBase
     [HttpPost]
     public async Task<IActionResult> Guardar(Mensaje nuevo)
     {
-        _context.Mensajes.Add(nuevo); // Agrega el dato a la tabla
-        await _context.SaveChangesAsync(); // Guarda los cambios en SQL Server
-        return Ok(new { mensaje = "¡Dato guardado!" });
+        try
+        {
+            _context.Mensajes.Add(nuevo); // Agrega el dato a la tabla
+            await _context.SaveChangesAsync(); // Guarda los cambios en SQL Server
+            return Ok(new { mensaje = "¡Dato guardado!" });
+        }
+        catch (Exception ex)
+        {
+            // Devuelve el error 500 para poder rastrear por qué la Base de Datos rechaza la conexión
+            return StatusCode(500, new { error = "Ocurrió un error guardando el dato.", detalle = ex.Message, tipo = ex.GetType().ToString() });
+        }
     }
 
     [HttpGet]
-public async Task<ActionResult<IEnumerable<Mensaje>>> GetMensajes()
-{
-    // Esto consulta la tabla 'Mensajes' en tu base de datos de Docker
-    return await _context.Mensajes.OrderByDescending(m => m.Fecha).ToListAsync();
-}
+    public async Task<ActionResult<IEnumerable<Mensaje>>> GetMensajes()
+    {
+        try
+        {
+            // Esto consulta la tabla 'Mensajes' en tu base de datos
+            var mensajes = await _context.Mensajes.OrderByDescending(m => m.Fecha).ToListAsync();
+            return Ok(mensajes);
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, new { error = "Ocurrió un error al leer de la Base de datos.", detalle = ex.Message, tipo = ex.GetType().ToString() });
+        }
+    }
 }

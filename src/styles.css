@@ -1,16 +1,20 @@
 :root {
   --midnight: #0f172a;
   --gold: #d4af37;
-  --pearl: #f1f5f9;
+  --pearl: #f8fafc;
+  /* Un tono perla claro más elegante y unificado */
+  --nav-bg: #1e293b;
+  --shadow-premium: 0 20px 40px rgba(15, 23, 42, 0.08);
+  --border-premium: 1px solid rgba(212, 175, 55, 0.3);
 }
 
 body {
   margin: 0;
   font-family: 'Segoe UI', sans-serif;
-  background: radial-gradient(circle at top right, #1e293b, #0f172a);
+  background: var(--pearl);
   background-attachment: fixed;
   min-height: 100vh;
-  color: white;
+  color: #1e293b;
 }
 
 /* Barra de Navegación */
@@ -23,7 +27,12 @@ body {
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.nav-logo { font-size: 1.5rem; color: var(--gold); text-decoration: none; font-weight: 800; }
+.nav-logo {
+  font-size: 1.5rem;
+  color: var(--gold);
+  text-decoration: none;
+  font-weight: 800;
+}
 
 .main-container {
   display: flex;
@@ -39,5 +48,6 @@ body {
   width: 100%;
   max-width: 400px;
   color: #1e293b;
-  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+  box-shadow: var(--shadow-premium);
+  border: var(--border-premium);
 }

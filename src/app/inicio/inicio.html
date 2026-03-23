@@ -1,26 +1,59 @@
-<div class="welcome-container">
-  <div class="welcome-card">
-    <div class="logo-section">
-      <span class="logo-icon">💎</span>
-      <h1>LÚMINA</h1>
+<div class="hero-container">
+  <!-- Efectos de fondo minimalistas -->
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+
+  <div class="minimal-wrapper">
+    <!-- Título y Flor -->
+    <div class="main-title-section">
+      <div class="flower-icon">🌸</div>
+      <h1 class="gradient-text">ProyectAngular</h1>
     </div>
-    
-    <p class="welcome-text">Bienvenido al sistema de evaluación y gestión.</p>
-    
-    <div class="options-grid">
-      <button class="btn-primary" routerLink="/registrar-persona">
-        <span class="icon">➕</span>
-        <div class="text">
-          <span class="title">Crear Registro</span>
-          <span class="subtitle">Ingresar nuevos datos personales</span>
+
+    <!-- Botones de las Pantallas -->
+    <div class="action-buttons-minimal">
+      <!-- Botón de Registro -->
+      <button class="action-btn btn-gold" routerLink="/registrar-persona">
+        <div class="btn-icon-wrapper">
+          <span class="btn-icon">📝</span>
+        </div>
+        <div class="btn-info">
+          <h3>Crear Registro</h3>
+        </div>
+        <div class="btn-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
         </div>
       </button>
 
-      <button class="btn-secondary" routerLink="/persona-principal">
-        <span class="icon">📊</span>
-        <div class="text">
-          <span class="title">Ver Panel</span>
-          <span class="subtitle">Monitorear actividad global</span>
+      <!-- Botón de Carrusel -->
+      <button class="action-btn btn-dark" routerLink="/carrusel">
+        <div class="btn-icon-wrapper">
+          <span class="btn-icon">🖼️</span>
+        </div>
+        <div class="btn-info">
+          <h3>Ir al Carrusel</h3>
+        </div>
+        <div class="btn-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </div>
+      </button>
+
+      <!-- Botón de Mensajes Base de Datos -->
+      <button class="action-btn btn-outline" routerLink="/mensajes-bd">
+        <div class="btn-icon-wrapper">
+          <span class="btn-icon">💬</span>
+        </div>
+        <div class="btn-info">
+          <h3>Ver Mensajes</h3>
+        </div>
+        <div class="btn-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
         </div>
       </button>
     </div>

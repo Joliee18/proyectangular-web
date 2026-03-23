@@ -1,25 +1,24 @@
 /* ===== PÁGINA DE ERROR 404 - CENTRADA ===== */
 .error-container {
-  min-height: 100vh;
+  min-height: calc(100vh - 75px);
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 40px 20px;
-  background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+  background: var(--pearl);
   font-family: 'Segoe UI', system-ui, sans-serif;
 }
 
 .error-content {
   width: 100%;
   max-width: 700px;
-  background: rgba(255, 255, 255, 0.05);
+  background: #ffffff;
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(212, 175, 55, 0.3);
+  border: var(--border-premium);
   border-radius: 20px;
   padding: 60px 50px;
-  box-shadow: 
-    0 25px 50px -12px rgba(0, 0, 0, 0.5),
-    0 0 0 1px rgba(212, 175, 55, 0.1);
+  box-shadow: var(--shadow-premium);
   text-align: center;
   position: relative;
   overflow: hidden;
@@ -33,19 +32,26 @@
   left: -1px;
   right: -1px;
   bottom: -1px;
-  background: linear-gradient(45deg, 
-    transparent, 
-    rgba(212, 175, 55, 0.3), 
-    transparent,
-    rgba(212, 175, 55, 0.2));
+  background: linear-gradient(45deg,
+      transparent,
+      rgba(212, 175, 55, 0.3),
+      transparent,
+      rgba(212, 175, 55, 0.2));
   border-radius: 21px;
   z-index: -1;
   animation: borderGlow 3s ease-in-out infinite;
 }
 
 @keyframes borderGlow {
-  0%, 100% { opacity: 0.5; }
-  50% { opacity: 1; }
+
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+
+  50% {
+    opacity: 1;
+  }
 }
 
 /* Icono */
@@ -75,7 +81,7 @@
 /* Subtítulo */
 .error-subtitle {
   font-size: 28px;
-  color: #f8fafc;
+  color: #1e293b;
   margin: 0 0 25px 0;
   font-weight: 600;
 }
@@ -83,7 +89,7 @@
 /* Mensaje */
 .error-message {
   font-size: 18px;
-  color: #cbd5e1;
+  color: #475569;
   line-height: 1.6;
   margin-bottom: 30px;
   max-width: 600px;
@@ -141,8 +147,8 @@
   cursor: pointer;
   min-width: 160px;
   background: rgba(212, 175, 55, 0.1);
-  color: #f8fafc;
-  border: 1px solid rgba(212, 175, 55, 0.3);
+  color: #1e293b;
+  border: 1px solid rgba(212, 175, 55, 0.5);
 }
 
 .btn:hover {
@@ -162,29 +168,29 @@
     padding: 40px 25px;
     margin: 0 20px;
   }
-  
+
   .error-title {
     font-size: 80px;
   }
-  
+
   .error-subtitle {
     font-size: 22px;
   }
-  
+
   .error-message {
     font-size: 16px;
   }
-  
+
   .error-actions {
     flex-direction: column;
     align-items: center;
   }
-  
+
   .btn {
     width: 100%;
     max-width: 300px;
   }
-  
+
   .error-icon svg {
     width: 80px;
     height: 80px;
